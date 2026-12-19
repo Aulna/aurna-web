@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurna</title>
+<meta name="description" content="Aurna. Made in Norway.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1130" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aurna.com/">
+<meta property="og:title" content="Aurna">
+<meta property="og:description" content="Made in Norway.">
+<meta property="og:image" content="https://aurna.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aurna.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Aurna","url":"https://aurna.com/","logo":"https://aurna.com/icon-180.png"}</script>
+<style>
+@font-face{font-family:Outfit;font-weight:300 600;font-display:swap;src:url(outfit.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:#FFFFFF;--arch:#EAF0F9;--ink:#0B1437;--soft:#59617F;--sun:#F5A623}
+@media(prefers-color-scheme:dark){:root{--bg:#0A1130;--arch:#17214F;--ink:#FFFFFF;--soft:#A9B2D3}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{position:relative;display:grid;place-content:center;justify-items:center;height:100%;min-height:300px;overflow:hidden}
+/* Buen fra logoen, stor og svak, som toner ut nedover */
+main::before{content:"";position:absolute;left:50%;top:14%;bottom:0;width:min(78vw,640px);transform:translateX(-50%);border-radius:999px 999px 0 0;background:linear-gradient(var(--arch),transparent 82%)}
+h1{position:relative;width:clamp(190px,19vw,250px);margin:0}
+svg{display:block;width:100%;height:auto;overflow:visible}
+circle{fill:var(--sun);animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+p{position:relative;margin:30px 0 0;color:var(--soft)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){circle{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1><svg viewBox="0 0 568 110" role="img" aria-label="Aurna"><circle cx="392" cy="97" r="13"/><path fill="none" stroke="currentColor" stroke-width="12" d="M6 110V50a44 44 0 0 1 88 0v60M6 74h88M132 0v60a44 44 0 0 0 88 0V0M258 110V50a44 44 0 0 1 44-44h14M348 110V50a44 44 0 0 1 88 0v60M474 110V50a44 44 0 0 1 88 0v60M474 74h88"/></svg></h1>
+  <p>Made in Norway</p>
+</main>
+</body>
+</html>
