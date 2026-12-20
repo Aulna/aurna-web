@@ -20,26 +20,85 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Aurna","url":"https://aurna.com/","logo":"https://aurna.com/icon-180.png"}</script>
 <style>
 @font-face{font-family:Outfit;font-weight:300 600;font-display:swap;src:url(outfit.woff2) format('woff2')}
-:root{color-scheme:light dark;--bg:#FFFFFF;--arch:#EAF0F9;--ink:#0B1437;--soft:#59617F;--sun:#F5A623}
-@media(prefers-color-scheme:dark){:root{--bg:#0A1130;--arch:#17214F;--ink:#FFFFFF;--soft:#A9B2D3}}
+/* Uten JavaScript: lys eller mørk etter telefonen. Med JavaScript styrer solen i Oslo. */
+:root{color-scheme:light dark;--bg:#FFFFFF;--ink:#0B1437;--soft:#59617F;--sun:#F5A623;--dside:#FFFFFF;--dtopp:#EAF0F9;--dglod:#EAF0F9;--nside:#0A1130;--ntopp:#17214F;--nglod:#17214F;--natt:0}
+@media(prefers-color-scheme:dark){:root{--bg:#0A1130;--ink:#FFFFFF;--soft:#A9B2D3;--natt:1}}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 main{position:relative;display:grid;place-content:center;justify-items:center;height:100%;min-height:300px;overflow:hidden}
-/* Buen fra logoen, stor og svak, som toner ut nedover */
-main::before{content:"";position:absolute;left:50%;top:14%;bottom:0;width:min(78vw,640px);transform:translateX(-50%);border-radius:999px 999px 0 0;background:linear-gradient(var(--arch),transparent 82%)}
+/* To lag med buen fra logoen. Nattlaget tones inn når solen står 4,75 grader under horisonten. */
+.lag{position:absolute;inset:0;background:var(--dside)}
+.lag i{position:absolute;left:50%;top:14%;bottom:0;width:min(78vw,640px);transform:translateX(-50%);border-radius:999px 999px 0 0;background:linear-gradient(var(--dtopp),var(--dglod) 64%,transparent 95%)}
+.lag.natt{opacity:var(--natt);background:var(--nside)}
+.lag.natt i{background:linear-gradient(var(--ntopp),var(--nglod) 64%,transparent 95%)}
 h1{position:relative;width:clamp(190px,19vw,250px);margin:0}
-svg{display:block;width:100%;height:auto;overflow:visible}
+h1 svg{display:block;width:100%;height:auto;overflow:visible}
 circle{fill:var(--sun);animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
 p{position:relative;margin:30px 0 0;color:var(--soft)}
+a{position:relative;margin:10px 0 0;min-height:44px;display:flex;align-items:center;gap:6px;color:var(--soft);text-decoration:none}
+a:hover{color:var(--ink)}
+a b{font-weight:inherit;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+a:hover b{text-decoration-thickness:2px}
+a svg{flex:none;width:14px;height:14px}
+a:focus-visible{outline:2px solid var(--sun);outline-offset:4px;border-radius:6px}
+.klar body,.klar .lag,.klar p,.klar a,.klar b{transition:opacity 1.4s,color 1.4s,background-color 1.4s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
-@media(prefers-reduced-motion:reduce){circle{animation:none}}
+@media(prefers-reduced-motion:reduce){circle{animation:none}.klar body,.klar .lag,.klar p,.klar a,.klar b{transition:none}}
 </style>
+<script>
+// Siden følger lyset i Oslo. Dag og natt er to lag som møtes ved 4,75 grader under horisonten.
+(() => {
+  // Fargene ved hver solhøyde: side, buen øverst, gløden lavere i buen
+  const MORGEN = [[-4.75, '#F1F0F8', '#DCDDF1', '#F6DCE2'], [-0.6, '#FFFDFB', '#ECE9F6', '#FFE3CC'], [2.5, '#FFFFFF', '#E9EEF8', '#FFF0DD'], [5.5, '#FFFFFF', '#EAF0F9', '#EAF0F9']];
+  const KVELD = [[-4.75, '#F3EFF7', '#DED8F0', '#F5D3DE'], [-0.6, '#FFFCFB', '#ECE5F4', '#FFD9CE'], [2.5, '#FFFFFF', '#EBECF7', '#FFEAE0'], [5.5, '#FFFFFF', '#EAF0F9', '#EAF0F9']];
+  const FORDAG = [[-12, '#0A1130', '#17214F', '#17214F'], [-7.5, '#0F1941', '#243372', '#463F78'], [-4.75, '#15204C', '#31407F', '#674E85']];
+  const NATT = [[-12, '#0A1130', '#17214F', '#17214F'], [-7.5, '#10183F', '#292F70', '#4D3A70'], [-4.75, '#181F4E', '#373A80', '#744A76']];
+  // Solhøyden over Oslo i grader
+  const sol = (ms) => {
+    const r = Math.PI / 180, d = new Date(ms), y = d.getUTCFullYear();
+    const u = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
+    const dag = (Date.UTC(y, d.getUTCMonth(), d.getUTCDate()) - Date.UTC(y, 0, 1)) / 864e5 + 1;
+    const g = 2 * Math.PI / 365 * (dag - 1 + (u - 12) / 24);
+    const tid = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    const de = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    const t = (u * 60 + tid + 4 * 10.75) / 4 - 180;
+    return Math.asin(Math.sin(59.91 * r) * Math.sin(de) + Math.cos(59.91 * r) * Math.cos(de) * Math.cos(t * r)) / r;
+  };
+  const tall = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16));
+  const bland = (a, b, t) => { const x = tall(a), z = tall(b); return 'rgb(' + x.map((v, i) => Math.round(v + (z[i] - v) * t)).join(', ') + ')'; };
+  const les = (p, h) => {
+    let i = 0; while (i < p.length - 2 && h > p[i + 1][0]) i++;
+    const t = Math.max(0, Math.min(1, (h - p[i][0]) / (p[i + 1][0] - p[i][0])));
+    return [1, 2, 3].map((k) => bland(p[i][k], p[i + 1][k], t));
+  };
+  const rot = document.documentElement;
+  const oppdater = () => {
+    const n = Date.now(), h = sol(n), morgen = sol(n + 6e5) > h, natt = h < -4.75;
+    const [ds, dt, dg] = les(morgen ? MORGEN : KVELD, h), [ns, nt, ng] = les(morgen ? FORDAG : NATT, h);
+    const v = {
+      '--dside': ds, '--dtopp': dt, '--dglod': dg, '--nside': ns, '--ntopp': nt, '--nglod': ng, '--natt': natt ? 1 : 0, '--bg': natt ? ns : ds,
+      '--ink': natt ? '#FFFFFF' : '#0B1437', '--soft': natt ? (h > -10 ? '#E4E7F5' : '#A9B2D3') : (h < 1.5 ? '#4B5270' : '#59617F'),
+    };
+    for (const k in v) rot.style.setProperty(k, v[k]);
+    rot.style.colorScheme = natt ? 'dark' : 'light';
+    document.querySelectorAll('meta[name=theme-color]').forEach((m) => { m.content = v['--bg']; });
+  };
+  oppdater();
+  // Overgangene slås på først etter første bilde, så siden ikke toner inn når den åpnes
+  requestAnimationFrame(() => requestAnimationFrame(() => rot.classList.add('klar')));
+  setInterval(oppdater, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) oppdater(); });
+})();
+</script>
 </head>
 <body>
 <main>
+  <div class="lag" aria-hidden="true"><i></i></div>
+  <div class="lag natt" aria-hidden="true"><i></i></div>
   <h1><svg viewBox="0 0 568 110" role="img" aria-label="Aurna"><circle cx="392" cy="97" r="13"/><path fill="none" stroke="currentColor" stroke-width="12" d="M6 110V50a44 44 0 0 1 88 0v60M6 74h88M132 0v60a44 44 0 0 0 88 0V0M258 110V50a44 44 0 0 1 44-44h14M348 110V50a44 44 0 0 1 88 0v60M474 110V50a44 44 0 0 1 88 0v60M474 74h88"/></svg></h1>
   <p>Made in Norway</p>
+  <a href="https://aulna.com/"><span><b>Aulna</b>, our family app</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </main>
 </body>
 </html>
