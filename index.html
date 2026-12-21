@@ -20,85 +20,125 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Aurna","url":"https://aurna.com/","logo":"https://aurna.com/icon-180.png"}</script>
 <style>
 @font-face{font-family:Outfit;font-weight:300 600;font-display:swap;src:url(outfit.woff2) format('woff2')}
-/* Uten JavaScript: lys eller mørk etter telefonen. Med JavaScript styrer solen i Oslo. */
-:root{color-scheme:light dark;--bg:#FFFFFF;--ink:#0B1437;--soft:#59617F;--sun:#F5A623;--dside:#FFFFFF;--dtopp:#EAF0F9;--dglod:#EAF0F9;--nside:#0A1130;--ntopp:#17214F;--nglod:#17214F;--natt:0}
-@media(prefers-color-scheme:dark){:root{--bg:#0A1130;--ink:#FFFFFF;--soft:#A9B2D3;--natt:1}}
+/* d er dag og n er natt: 0 er siden, 1 til 5 er buene utenfra og inn. Uten JavaScript: lys eller mørk etter telefonen. */
+:root{color-scheme:light dark;--bg:#FFFFFF;--ink:#0B1437;--soft:#59617F;--dot:#F5A623;--px:392px;--py:97px;--natt:0;--bredde:clamp(min(310px,84vw),43vw,640px);
+--d0:#FFFFFF;--d1:#F8FAFD;--d2:#F1F5FB;--d3:#EAF0F9;--d4:#EFF3FA;--d5:#F3F6FB;--n0:#0A1130;--n1:#0E163B;--n2:#131C45;--n3:#17214F;--n4:#1A2658;--n5:#1D2A60}
+@media(prefers-color-scheme:dark){:root{--bg:#0A1130;--ink:#FFFFFF;--soft:#B3BBDA;--natt:1}}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-main{position:relative;display:grid;place-content:center;justify-items:center;height:100%;min-height:300px;overflow:hidden}
-/* To lag med buen fra logoen. Nattlaget tones inn når solen står 4,75 grader under horisonten. */
-.lag{position:absolute;inset:0;background:var(--dside)}
-.lag i{position:absolute;left:50%;top:14%;bottom:0;width:min(78vw,640px);transform:translateX(-50%);border-radius:999px 999px 0 0;background:linear-gradient(var(--dtopp),var(--dglod) 64%,transparent 95%)}
-.lag.natt{opacity:var(--natt);background:var(--nside)}
-.lag.natt i{background:linear-gradient(var(--ntopp),var(--nglod) 64%,transparent 95%)}
-h1{position:relative;width:clamp(190px,19vw,250px);margin:0}
-h1 svg{display:block;width:100%;height:auto;overflow:visible}
-circle{fill:var(--sun);animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
-p{position:relative;margin:30px 0 0;color:var(--soft)}
-a{position:relative;margin:10px 0 0;min-height:44px;display:flex;align-items:center;gap:6px;color:var(--soft);text-decoration:none}
-a:hover{color:var(--ink)}
+main{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:320px;overflow:hidden}
+svg{display:block;width:100%;height:auto;overflow:visible}
+/* Buene brer seg ut fra N-en i logoen og toner ut nedover */
+.lag{position:absolute;inset:0;background:var(--d0)}
+.lag.natt{background:var(--n0);opacity:var(--natt)}
+.buer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;-webkit-mask-image:linear-gradient(rgba(0,0,0,1) 46%,rgba(0,0,0,0.98) 50.167%,rgba(0,0,0,0.926) 54.333%,rgba(0,0,0,0.844) 58.5%,rgba(0,0,0,0.741) 62.667%,rgba(0,0,0,0.624) 66.833%,rgba(0,0,0,0.5) 71%,rgba(0,0,0,0.376) 75.167%,rgba(0,0,0,0.259) 79.333%,rgba(0,0,0,0.156) 83.5%,rgba(0,0,0,0.074) 87.667%,rgba(0,0,0,0.02) 91.833%,rgba(0,0,0,0) 96%);mask-image:linear-gradient(rgba(0,0,0,1) 46%,rgba(0,0,0,0.98) 50.167%,rgba(0,0,0,0.926) 54.333%,rgba(0,0,0,0.844) 58.5%,rgba(0,0,0,0.741) 62.667%,rgba(0,0,0,0.624) 66.833%,rgba(0,0,0,0.5) 71%,rgba(0,0,0,0.376) 75.167%,rgba(0,0,0,0.259) 79.333%,rgba(0,0,0,0.156) 83.5%,rgba(0,0,0,0.074) 87.667%,rgba(0,0,0,0.02) 91.833%,rgba(0,0,0,0) 96%)}
+.buer svg{position:relative;top:-37px;width:var(--bredde)}
+/* Smalere enn dette går teksten over to linjer, og logoen flytter seg opp */
+@media(max-width:779px){.buer svg{top:-49px}}
+h1{position:relative;width:var(--bredde);margin:0}
+/* Prikken er solen. Den synker bak grunnlinjen, og om natten kommer månen. */
+circle{fill:var(--dot);transform:translate(var(--px),var(--py))}
+.rad{position:relative;width:var(--bredde);min-height:44px;margin:30px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 48px;white-space:nowrap;color:var(--soft)}
+p{margin:0;color:var(--soft)}
+a{min-height:44px;display:flex;align-items:center;gap:6px;color:var(--soft);text-decoration:none}
 a b{font-weight:inherit;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 a:hover b{text-decoration-thickness:2px}
 a svg{flex:none;width:14px;height:14px}
-a:focus-visible{outline:2px solid var(--sun);outline-offset:4px;border-radius:6px}
-.klar body,.klar .lag,.klar p,.klar a,.klar b{transition:opacity 1.4s,color 1.4s,background-color 1.4s}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}}
-@media(prefers-reduced-motion:reduce){circle{animation:none}.klar body,.klar .lag,.klar p,.klar a,.klar b{transition:none}}
+a:focus-visible{outline:2px solid #F5A623;outline-offset:4px;border-radius:6px}
+#oslo{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
+/* Teksten bytter farge midt i overgangen, så den aldri står grå på grått */
+.klar .natt{transition:opacity .5s linear}
+.klar body,.klar p,.klar a,.klar b,.klar .rad{transition:color 0s .24s}
+@media(prefers-reduced-motion:reduce){.klar *{transition:none!important}}
 </style>
 <script>
-// Siden følger lyset i Oslo. Dag og natt er to lag som møtes ved 4,75 grader under horisonten.
+// Siden følger solen i Oslo. Dag og natt er to lag som møtes når solen står 4,75 grader under horisonten.
 (() => {
-  // Fargene ved hver solhøyde: side, buen øverst, gløden lavere i buen
-  const MORGEN = [[-4.75, '#F1F0F8', '#DCDDF1', '#F6DCE2'], [-0.6, '#FFFDFB', '#ECE9F6', '#FFE3CC'], [2.5, '#FFFFFF', '#E9EEF8', '#FFF0DD'], [5.5, '#FFFFFF', '#EAF0F9', '#EAF0F9']];
-  const KVELD = [[-4.75, '#F3EFF7', '#DED8F0', '#F5D3DE'], [-0.6, '#FFFCFB', '#ECE5F4', '#FFD9CE'], [2.5, '#FFFFFF', '#EBECF7', '#FFEAE0'], [5.5, '#FFFFFF', '#EAF0F9', '#EAF0F9']];
-  const FORDAG = [[-12, '#0A1130', '#17214F', '#17214F'], [-7.5, '#0F1941', '#243372', '#463F78'], [-4.75, '#15204C', '#31407F', '#674E85']];
-  const NATT = [[-12, '#0A1130', '#17214F', '#17214F'], [-7.5, '#10183F', '#292F70', '#4D3A70'], [-4.75, '#181F4E', '#373A80', '#744A76']];
-  // Solhøyden over Oslo i grader
+  // Fargene ved hver solhøyde: siden, buene, gløden innerst
+  const DAG_M = [[-4.75, '#F1F0F8', '#DCDDF1', '#F6DCE2'], [-0.6, '#FFFDFB', '#ECE9F6', '#FFE3CC'], [2.5, '#FFFFFF', '#E9EEF8', '#FFF0DD'], [5.5, '#FFFFFF', '#EAF0F9', '#F3F6FB']];
+  const DAG_K = [[-4.75, '#F3EFF7', '#DED8F0', '#F5D3DE'], [-0.6, '#FFFCFB', '#ECE5F4', '#FFD9CE'], [2.5, '#FFFFFF', '#EBECF7', '#FFEAE0'], [5.5, '#FFFFFF', '#EAF0F9', '#F3F6FB']];
+  const NATT_M = [[-12, '#0A1130', '#17214F', '#1D2A60'], [-7.5, '#0F1941', '#243372', '#463F78'], [-4.75, '#15204C', '#31407F', '#674E85']];
+  const NATT_K = [[-12, '#0A1130', '#17214F', '#1D2A60'], [-7.5, '#10183F', '#292F70', '#4D3A70'], [-4.75, '#181F4E', '#373A80', '#744A76']];
+  const R = Math.PI / 180, MIN = 6e4, OPP = -0.833;
+  // h er solhøyden over Oslo i grader. v er timevinkelen, 0 når solen står i sør. halv er vinkelen ved solnedgang.
   const sol = (ms) => {
-    const r = Math.PI / 180, d = new Date(ms), y = d.getUTCFullYear();
-    const u = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
+    const d = new Date(ms), y = d.getUTCFullYear(), u = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
     const dag = (Date.UTC(y, d.getUTCMonth(), d.getUTCDate()) - Date.UTC(y, 0, 1)) / 864e5 + 1;
     const g = 2 * Math.PI / 365 * (dag - 1 + (u - 12) / 24);
     const tid = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
-    const de = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-    const t = (u * 60 + tid + 4 * 10.75) / 4 - 180;
-    return Math.asin(Math.sin(59.91 * r) * Math.sin(de) + Math.cos(59.91 * r) * Math.cos(de) * Math.cos(t * r)) / r;
+    const e = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    const v = ((u * 60 + tid + 43) / 4 + 360) % 360 - 180, s = Math.sin(59.91 * R) * Math.sin(e), c = Math.cos(59.91 * R) * Math.cos(e);
+    return { h: Math.asin(s + c * Math.cos(v * R)) / R, v, halv: Math.acos((Math.sin(OPP * R) - s) / c) / R };
   };
-  const tall = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16));
-  const bland = (a, b, t) => { const x = tall(a), z = tall(b); return 'rgb(' + x.map((v, i) => Math.round(v + (z[i] - v) * t)).join(', ') + ')'; };
+  const tall = (x) => x[0] === '#' ? [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)) : x.match(/\d+/g).map(Number);
+  const bland = (a, b, t) => { const x = tall(a), y = tall(b); return 'rgb(' + x.map((n, i) => Math.round(n + (y[i] - n) * t)).join(', ') + ')'; };
+  const trinn = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const les = (p, h) => {
     let i = 0; while (i < p.length - 2 && h > p[i + 1][0]) i++;
     const t = Math.max(0, Math.min(1, (h - p[i][0]) / (p[i + 1][0] - p[i][0])));
     return [1, 2, 3].map((k) => bland(p[i][k], p[i + 1][k], t));
   };
+  const osloTid = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   const rot = document.documentElement;
-  const oppdater = () => {
-    const n = Date.now(), h = sol(n), morgen = sol(n + 6e5) > h, natt = h < -4.75;
-    const [ds, dt, dg] = les(morgen ? MORGEN : KVELD, h), [ns, nt, ng] = les(morgen ? FORDAG : NATT, h);
-    const v = {
-      '--dside': ds, '--dtopp': dt, '--dglod': dg, '--nside': ns, '--ntopp': nt, '--nglod': ng, '--natt': natt ? 1 : 0, '--bg': natt ? ns : ds,
-      '--ink': natt ? '#FFFFFF' : '#0B1437', '--soft': natt ? (h > -10 ? '#E4E7F5' : '#A9B2D3') : (h < 1.5 ? '#4B5270' : '#59617F'),
+  let neste = null; // neste soloppgang eller solnedgang
+  const vis = (ms) => {
+    const { h, v, halv } = sol(ms), natt = h < -4.75;
+    // Kvelden glir over i morgenen rundt midnatt
+    const m = v < 0 ? 0.5 + 0.5 * trinn(-180, -165, v) : 0.5 - 0.5 * trinn(-180, -165, -v);
+    const farger = (kveld, morgen) => {
+      const a = les(kveld, h), b = les(morgen, h), [s, bue, glod] = a.map((x, i) => bland(x, b[i], m));
+      return [s, bland(s, bue, 0.34), bland(s, bue, 0.68), bue, bland(bue, glod, 0.55), glod];
     };
-    for (const k in v) rot.style.setProperty(k, v[k]);
+    const d = farger(DAG_K, DAG_M), n = farger(NATT_K, NATT_M), sett = (k, x) => rot.style.setProperty(k, x);
+    d.forEach((x, i) => sett('--d' + i, x)); n.forEach((x, i) => sett('--n' + i, x));
+    const side = Math.max(-1, Math.min(1, v / halv));
+    sett('--px', (h > -4.75 ? 392 + 18 * side * (h > 0 ? trinn(0, 6, h) * 0.9 + 0.1 : 0.1) : 392).toFixed(2) + 'px');
+    sett('--py', (h >= 0 ? 97 - 55 * Math.pow(h / 53.5, 0.65) : natt ? 126 - 29 * trinn(4.75, 6.6, -h) : 97 + 29 * Math.min(1, -h / 2.2)).toFixed(2) + 'px');
+    sett('--dot', natt ? '#DDE4FA' : bland('#EE7F2E', '#F5A623', trinn(-0.5, 5, h)));
+    sett('--natt', natt ? 1 : 0); sett('--bg', natt ? n[0] : d[0]); sett('--ink', natt ? '#FFFFFF' : '#0B1437');
+    sett('--soft', natt ? (h > -10 ? '#E4E7F5' : '#B3BBDA') : (h < 1.5 ? '#4B5270' : '#59617F'));
     rot.style.colorScheme = natt ? 'dark' : 'light';
-    document.querySelectorAll('meta[name=theme-color]').forEach((m) => { m.content = v['--bg']; });
+    document.querySelectorAll('meta[name=theme-color]').forEach((x) => { x.content = natt ? n[0] : d[0]; });
+    if (!neste || ms >= neste.ms || ms < neste.fra) {
+      const oppe = h > OPP; let t = Math.floor(ms / MIN) * MIN;
+      do t += MIN; while (sol(t).h > OPP === oppe);
+      neste = { fra: ms, ms: t, tekst: (oppe ? ', sunset at ' : ', sunrise at ') + osloTid.format(t) };
+    }
+    const linje = document.getElementById('oslo');
+    if (linje) linje.textContent = 'Oslo ' + osloTid.format(ms) + neste.tekst;
   };
-  oppdater();
-  // Overgangene slås på først etter første bilde, så siden ikke toner inn når den åpnes
+  const naa = () => vis(Date.now());
+  // Åpningen: om dagen våkner siden fra natten, om natten glir den inn fra skumringen, og den stopper der klokken er
+  let aapnet = false, spiller = false;
+  const aapne = () => {
+    aapnet = true;
+    const slutt = Date.now(), dag = sol(slutt).h >= -4.75;
+    let fra = slutt; while (dag ? sol(fra).h > -5.6 : sol(fra).h < -5) fra -= MIN;
+    const t0 = performance.now(); spiller = true;
+    const steg = (t) => {
+      const x = Math.max(0, Math.min(1, (t - t0) / 2600));
+      vis(fra + (slutt - fra) * (1 - Math.pow(1 - x, 3)));
+      if (x < 1) requestAnimationFrame(steg); else spiller = false;
+    };
+    vis(fra); requestAnimationFrame(steg);
+  };
+  const rolig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (rolig || document.hidden) naa(); else aapne();
+  document.addEventListener('DOMContentLoaded', () => { if (!spiller) naa(); });
   requestAnimationFrame(() => requestAnimationFrame(() => rot.classList.add('klar')));
-  setInterval(oppdater, 60000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) oppdater(); });
+  setInterval(() => { if (!spiller) naa(); }, 20000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (aapnet || rolig) { if (!spiller) naa(); } else aapne(); });
 })();
 </script>
 </head>
 <body>
 <main>
-  <div class="lag" aria-hidden="true"><i></i></div>
-  <div class="lag natt" aria-hidden="true"><i></i></div>
-  <h1><svg viewBox="0 0 568 110" role="img" aria-label="Aurna"><circle cx="392" cy="97" r="13"/><path fill="none" stroke="currentColor" stroke-width="12" d="M6 110V50a44 44 0 0 1 88 0v60M6 74h88M132 0v60a44 44 0 0 0 88 0V0M258 110V50a44 44 0 0 1 44-44h14M348 110V50a44 44 0 0 1 88 0v60M474 110V50a44 44 0 0 1 88 0v60M474 74h88"/></svg></h1>
-  <p>Made in Norway</p>
-  <a href="https://aulna.com/"><span><b>Aulna</b>, our family app</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="lag" aria-hidden="true"><div class="buer"><svg viewBox="0 0 568 110"><path style="fill:var(--d1)" d="M-368 1100V50a760 760 0 0 1 1520 0v1050z"/><path style="fill:var(--d2)" d="M-128 1100V50a520 520 0 0 1 1040 0v1050z"/><path style="fill:var(--d3)" d="M62 1100V50a330 330 0 0 1 660 0v1050z"/><path style="fill:var(--d4)" d="M207 1100V50a185 185 0 0 1 370 0v1050z"/><path style="fill:var(--d5)" d="M308 1100V50a84 84 0 0 1 168 0v1050z"/></svg></div></div>
+  <div class="lag natt" aria-hidden="true"><div class="buer"><svg viewBox="0 0 568 110"><path style="fill:var(--n1)" d="M-368 1100V50a760 760 0 0 1 1520 0v1050z"/><path style="fill:var(--n2)" d="M-128 1100V50a520 520 0 0 1 1040 0v1050z"/><path style="fill:var(--n3)" d="M62 1100V50a330 330 0 0 1 660 0v1050z"/><path style="fill:var(--n4)" d="M207 1100V50a185 185 0 0 1 370 0v1050z"/><path style="fill:var(--n5)" d="M308 1100V50a84 84 0 0 1 168 0v1050z"/></svg></div></div>
+  <h1><svg viewBox="0 0 568 110" role="img" aria-label="Aurna"><defs><clipPath id="horisont"><path d="M340-20h104v130H340z"/></clipPath></defs><g clip-path="url(#horisont)"><circle r="13"/></g><path fill="none" stroke="currentColor" stroke-width="12" d="M6 110V50a44 44 0 0 1 88 0v60M6 74h88M132 0v60a44 44 0 0 0 88 0V0M258 110V50a44 44 0 0 1 44-44h14M348 110V50a44 44 0 0 1 88 0v60M474 110V50a44 44 0 0 1 88 0v60M474 74h88"/></svg></h1>
+  <div class="rad"><p>Made in Norway</p><a href="https://aulna.com/"><span><b>Aulna</b>, our family app</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <p id="oslo"></p>
 </main>
 </body>
 </html>
